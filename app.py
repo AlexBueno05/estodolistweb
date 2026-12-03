@@ -1,7 +1,7 @@
 from datetime import date
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefas, inserir_tarefa, buscar_tarefa, 
-                      concluir_tarefa, alterar_tarefa, apagar_tarefa)
+                      concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 
 
 app = Flask(__name__)
@@ -112,8 +112,10 @@ def adicionar():
 # ----------------------------------------------------------------------
 # Rota Concluir
 
-@app.route("/concluir/<int:idtarefa>", methods=["POST"])
+@app.route("/concluir/<int:idtarefa>", methods=["GET","POST"])
 def concluir(idtarefa):
+    if request.method == "GET":
+        return redirect("/")
     tarefa = buscar_tarefa(idtarefa)
     if tarefa is None or tarefa["status"] == "Concluída":
         flash("Não há o que concluir nessa tarefa.")
@@ -121,6 +123,19 @@ def concluir(idtarefa):
         flash("Tarefa concluída. Bom trabalho!")
     else:
         flash("Não foi possível concluir a tarefa.")
+    return redirect("/")
+
+# ----------------------------------------------------------------------
+# Rota Reabrir Tarefa
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+    if tarefa is None or tarefa["status"] == "Pendente":
+        flash("Não há o que reabrir nessa tarefa.")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta. Bom trabalho!")
+    else:
+        flash("Não foi possível reabrir a tarefa.")
     return redirect("/")
 
 # ----------------------------------------------------------------------
@@ -167,7 +182,7 @@ def editar(idtarefa):
         flash("Tarefa atualizada.")
     else:
         flash("Não foi possível atualizar a tarefa.")
-        return redirect("/")
+    return redirect("/")
 
 # ----------------------------------------------------------------------
 
