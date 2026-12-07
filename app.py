@@ -99,7 +99,7 @@ CATEGORIAS = ["escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 @app.route("/adicionar", methods=["GET", "POST"])
 def adicionar():
     if request.method == "GET":
-        return render_template("Formulario.html", categorias=CATEGORIAS, dados={}, erros=[])
+        return render_template("formulario.html", categorias=CATEGORIAS, dados={}, erros=[])
 
     # POST: ler o que veio do formulário
     nome_tarefa = request.form.get("nome_tarefa", "").strip()
