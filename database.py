@@ -13,7 +13,7 @@ def conectar():
             prepare_threshold=None,
             connect_timeout=10
         )
-        cursor = conexao.cursor()
+        cursor = conexao.cursor() 
         # Retorna duas informações: Conexão e cursor
         return conexao, cursor
     
