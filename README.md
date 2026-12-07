@@ -1,46 +1,22 @@
-<!--
-=====================================================================
-TEMPLATE DE README.md - EsToDoList (Projetos de Software I)
-
-COMO USAR:
-1. Salve este arquivo como README.md, na pasta principal do projeto
-   (ao lado do app.py).
-2. Troque tudo que estiver entre \[colchetes] pelas suas informações.
-
-e depois APAGUE todos eles, inclusive este bloco.
-4. Salve, faça o commit e o push. O GitHub mostra o README
-automaticamente na página do repositório.
-
-DICA: o README é o cartão de visitas do seu projeto. Quem abrir o
-repositório (um recrutador, um colega, você daqui a um ano) precisa
-entender o que é, como rodar e o que foi feito, sem perguntar nada.
-===
-
-\-->
 
 # EsToDoList
 
-> \O EsToDoList é um projeto escolar criado com a ideia de resolver as dores dos estudantes com a organização de tarefas. Atualmente ele trás a possibilidade de utilizalo para tarefas fora da escola, com a separação de categorias.
+> O EsToDoList é um projeto escolar criado com a ideia de resolver as dores dos estudantes com a organização de tarefas. Atualmente ele trás a possibilidade de utilizalo para tarefas fora da escola, com a separação de categorias.
 
-<!-- Depois de tirar os prints (veja a seção "Telas"), você pode colocar o print da lista aqui, logo abaixo do título. -->
 
-**Autor(a):** \[Seu nome completo]
-**Turma:** \[Ex.: Técnico em Desenvolvimento de Sistemas, 2026/2]
-**Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados
-**Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima
+**Autor(a):** Alex Bueno Camargo\
+**Turma:** Técnico em Desenvolvimento de Sistemas, 2026/2\
+**Unidades curriculares:** Projetos de Software I - Programação Back-end - Banco de Dados\
+**Professores:** João Paulo Lepinsk de Macedo | Rafael Ribas de Lima\
 **Escola:** SENAI/SESI Itapeva
 
 \---
 
 ## Sobre o projeto
 
-<!-- Escreva 3 a 5 linhas com as suas palavras: qual problema o sistema resolve, quem usa e o que dá para fazer nele. Não copie do enunciado. -->
-
-\[Escreva aqui.]
+O Sistema tem como objetivo resolver os problemas dos estudantes com a organização das suas tarefas, ele reune tudo em um só lugar para que o usuário não se esqueça de prazos e não perca atividades. Em nosso software, temos a possibilidade de adicionar tarefas (com a possibilidade de adicionar Nome da tarefa, Descrição, Categoria, Prazo e Prioridade), editar tarefas (podendo mudar todas as informações com excessão do status), concluir/reabrir tarefa (muda o status de "Pendente" para "Concluída" e vice e versa) e excluir tarefa (apaga a tarefa do banco de dados). Temos a possibilidade de fazer cadastro utilizando o e-mail e senha
 
 ## Funcionalidades
-
-<!-- Marque com \[x] o que o SEU sistema faz hoje. Deixe \[ ] no que ainda não faz. Seja honesto(a): é isso que mostra a evolução do projeto. -->
 
 * \[x] Entrar no sistema com login e sair (logout)
 * \[x] Proteger as páginas: sem login, o sistema manda para a tela de entrada
@@ -51,25 +27,17 @@ entender o que é, como rodar e o que foi feito, sem perguntar nada.
 * \[x] Editar tarefa
 * \[x] Excluir tarefa, com tela de confirmação
 * \[x] Reabrir tarefa concluída (desafio da Aula 19)
-* \[ ] Publicar o sistema na internet (deploy), previsto para a próxima aula
-* \[ ] \[Outra funcionalidade que você criou, se houver]
+* \[x] Publicar o sistema na internet (deploy)
 
 ## Telas
 
-<!--
-Tire prints do sistema funcionando (tecla Windows + Shift + S) e salve na
-pasta docs/prints do projeto. Troque os nomes abaixo pelos nomes dos seus
-arquivos. Se a imagem não aparecer no GitHub, confira se o nome do arquivo
-está igualzinho (maiúsculas e minúsculas contam) e se você fez o push da pasta.
-Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
-
 |Login|Lista de tarefas|
 |-|-|
-|!\[Tela de login](docs/prints/login.png)|!\[Lista de tarefas](docs/prints/lista.png)|
+[Tela de login](docs/prints/tela-login.png)| [Lista de tarefas](docs/prints/lista-tarefas.png)|
 
 |Nova tarefa|Tarefa concluída e botão Reabrir|
 |-|-|
-|!\[Formulário de nova tarefa](docs/prints/formulario.png)|!\[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
+|[Formulário de nova tarefa](docs/prints/tela-formulario.png)|[Tarefa concluída com o botão Reabrir](docs/prints/reabrir.png)|
 
 ## Tecnologias usadas
 
@@ -96,8 +64,8 @@ Tire pelo menos: a tela de login, a lista de tarefas e o formulário.
 **1. Baixe o projeto**
 
 ```
-git clone https://github.com/\[SEU-USUARIO]/\[NOME-DO-REPOSITORIO].git
-cd \[NOME-DO-REPOSITORIO]
+git clone https://github.com/\AlexBueno05/\estodolistweb.git
+cd \estodolistweb
 ```
 
 **2. Instale as bibliotecas**
@@ -126,26 +94,30 @@ python app.py
 
 Acesse `http://localhost:5000`. O login de teste está definido no início do `app.py` (`ADMIN\_EMAIL` e `ADMIN\_SENHA`).
 
-<!-- Se o seu projeto tem algum passo a mais (outro arquivo SQL, outra biblioteca, outra porta), acrescente aqui. Teste os passos em uma pasta nova para ter certeza de que funcionam. -->
-
 ## Estrutura do projeto
-
-<!-- Confira se a árvore abaixo é a mesma da sua pasta. Se tiver arquivos a mais ou a menos, ajuste. -->
 
 ```
 EsToDoList/
 ├── app.py                 # Rotas do site (o "cérebro")
 ├── database.py            # Funções que conversam com o banco (SQL)
 ├── scriptbd.sql           # Cria o banco e a tabela
-├── static/
+├── public/
+│   ├── img/
+│   │   └── erro404.jpg    
 │   └── style.css          # Estilos próprios
 ├── templates/
 │   ├── base.html          # Molde de todas as páginas
-│   ├── \_mensagens.html    # Mensagens (flash) de aviso
+│   ├── _mensagens.html    # Mensagens (flash) de aviso
 │   ├── index.html         # Lista de tarefas
 │   ├── formulario.html    # Cadastrar e editar tarefa
 │   ├── confirmar\_exclusao.html
 │   └── login.html
+├── docs/
+│   └── prints
+│       ├── lista-tarefas.png
+│       ├── reabrir.png
+│       ├── tela-formulario.png
+│       ├── tela-login
 └── README.md
 ```
 
@@ -178,37 +150,34 @@ Tabela `tarefa`:
 
 ## Desafio da Aula 19: reabrir tarefa
 
-<!-- Explique com as SUAS palavras. Duas ou três frases em cada item bastam. Não precisa colar o código. -->
-
-**O problema:** \[Por que o botão Reabrir é útil? O que acontecia antes dele?]
+**O problema:** Antes de adicionar o botão reabrir, quando concluiamos uma tarefa, era impossível fazer com que ela voltasse a ser pendente. Quando marcavamos a tarefa como concluída sem querer, era necessário apagá-la e adicionar outra igual. Com o botão reabrir, com um click você pode mudar o status da tarefa para pendente novamente.
 
 **Como resolvi:**
 
-* Em `database.py`: \[O que faz a função `reabrir\_tarefa` e qual comando SQL ela usa?]
+* Em `database.py`: A função reabrir muda o status da tarefa de "Concluída" para "Pendente", através do comando `UPDATE tarefa SET status = 'Pendente' WHERE idTarefa = %s`
 * Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
-* Em `index.html`: \[Como o botão aparece só nas tarefas concluídas?]
+* Em `index.html`: Utilizando um `if` do Jinja, podemos fazer com que o botão só apareça quando `tarefa.status == "Concluída"`
 
-**O que aprendi / maior dificuldade:** \[Escreva aqui.]
+**O que aprendi / maior dificuldade:** Minha maior dificuldade foi entender como faria para que o botão só aparecesse quando a tarefa estivesse concluida, isso me fez aprender mais sobre como usar o Jinja para criar elementos que só aparecem quando um determinado evento ocorre.
 
 ## Limitações conhecidas
 
-<!-- Todo projeto real tem pontos a melhorar. Listar os seus mostra maturidade. Mantenha os dois primeiros e acrescente o que você notou. -->
-
-* A chave secreta da sessão, a senha do MySQL e o login de teste ainda estão escritos **dentro do código**. Isso é aceitável só no seu computador. Antes de publicar o sistema na internet, esses segredos vão para variáveis de ambiente (assunto da próxima aula).
 * Existe um único usuário de teste; não há cadastro de usuários.
-* \[Outra limitação que você percebeu.]
+* Temos que rolar toda a lista para encontrar uma tarefa.
+* Tarefas concluídas, pendentes e de todas categorias estão juntas.
 
 ## Próximos passos
 
-* \[ ] Publicar o sistema na internet (deploy)
-* \[ ] Mover os segredos do código para variáveis de ambiente
-* \[ ] \[Uma ideia sua: filtrar por categoria, ordenar por prazo, buscar por nome...]
+* \[x] Publicar o sistema na internet (deploy) https://estodolistweb-sigma.vercel.app/
+* \[x] Mover os segredos do código para variáveis de ambiente
+* \[ ] Filtrar por categoria
+* \[ ] Buscar por nome
 
 ## Autor(a)
 
-**\[Seu nome completo]**
+**Alex Bueno camargo**
 
-* GitHub: [https://github.com/SEU-USUARIO](https://github.com/SEU-USUARIO)
-* E-mail: \[seu-email@exemplo.com]
+* GitHub: [https://github.com/AlexBueno05](https://github.com/AlexBueno05)
+* E-mail: alex.bueno.senai@gmail.com
 
 <!-- Projeto desenvolvido para fins de estudo na disciplina de Projetos de Software I. -->
