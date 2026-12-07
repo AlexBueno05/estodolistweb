@@ -155,7 +155,7 @@ Tabela `tarefa`:
 **Como resolvi:**
 
 * Em `database.py`: A função reabrir muda o status da tarefa de "Concluída" para "Pendente", através do comando `UPDATE tarefa SET status = 'Pendente' WHERE idTarefa = %s`
-* Em `app.py`: \[O que a rota `/reabrir/<id>` confere antes de reabrir? Por que ela aceita só POST?]
+* Em `app.py`: A rota confere se a tarefa existe ou se o seu status está como "Pendente". Ela só aceita POST pois ela tem a função somente de alterar o status da tarefa. 
 * Em `index.html`: Utilizando um `if` do Jinja, podemos fazer com que o botão só apareça quando `tarefa.status == "Concluída"`
 
 **O que aprendi / maior dificuldade:** Minha maior dificuldade foi entender como faria para que o botão só aparecesse quando a tarefa estivesse concluida, isso me fez aprender mais sobre como usar o Jinja para criar elementos que só aparecem quando um determinado evento ocorre.
